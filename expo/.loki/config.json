@@ -1,0 +1,14 @@
+{
+  "chromeSelector": ".sb-show-main",
+  "chromeFlags": ["--headless", "--disable-gpu"],
+  "storiesFilter": ["**/*.stories.@(js|jsx|ts|tsx)"],
+  "viewports": [
+    { "width": 375, "height": 667, "name": "iPhoneSE" },
+    { "width": 375, "height": 812, "name": "iPhone13Mini" },
+    { "width": 393, "height": 852, "name": "iPhone15" },
+    { "width": 430, "height": 932, "name": "iPhone15ProMax" }
+  ],
+  "themes": ["light", "dark"],
+  "diffThreshold": 0.001
+}
+

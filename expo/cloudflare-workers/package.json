@@ -1,0 +1,17 @@
+{
+  "name": "articles-cloudflare-workers",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers for production-ready Articles system",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "deploy:images": "wrangler deploy worker-images.ts",
+    "deploy:content": "wrangler deploy worker-content.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "wrangler": "^3.96.0",
+    "typescript": "^5.8.3"
+  }
+}
+

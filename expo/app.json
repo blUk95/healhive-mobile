@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "HealHive",
+    "slug": "rork-healing-journey-tracker",
+    "version": "1.5",
+    "orientation": "portrait",
+    "scheme": "healhive",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "icon": "assets/images/healhive-app-icon-1024.png",
+    "splash": {
+      "image": "assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.rork.healing-journey-tracker",
+      "icon": "assets/images/healhive-app-icon-1024.png",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "NSPhotoLibraryUsageDescription": "Used to select images for article content.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.rork.healing_journey_tracker",
+      "versionCode": 2,
+      "permissions": [
+        "FOREGROUND_SERVICE"
+      ],
+      "icon": "assets/images/healhive-app-icon-1024.png",
+      "adaptiveIcon": {
+        "foregroundImage": "assets/images/healhive-app-icon-1024.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "assets/images/healhive-app-icon-1024.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://rork.com/"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8eae9f48-fb8d-46e5-809c-408606cf01be",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD"
+    },
+    "runtimeVersion": "1.3",
+    "extra": {
+      "router": {
+        "origin": "https://rork.com/"
+      },
+      "eas": {
+        "projectId": "8eae9f48-fb8d-46e5-809c-408606cf01be"
+      }
+    },
+    "owner": "b.alaplaya"
+  }
+}

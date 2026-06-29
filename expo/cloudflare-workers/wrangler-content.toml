@@ -1,0 +1,21 @@
+# Cloudflare Worker: Content Management
+# Deploy with: wrangler deploy --config wrangler-content.toml
+
+name = "articles-content-worker"
+main = "worker-content.ts"
+compatibility_date = "2024-01-01"
+
+# R2 Bucket Binding
+[[r2_buckets]]
+binding = "ARTICLES_BUCKET"
+bucket_name = "articles-storage"
+
+# Optional: KV for rollback support (uncomment if needed)
+# [[kv_namespaces]]
+# binding = "ARTICLES_KV"
+# id = "your-kv-namespace-id"
+
+# Secrets (already set via wrangler secret put):
+# - CONTENT_BEARER_TOKEN
+# - EDITOR_ORIGIN
+

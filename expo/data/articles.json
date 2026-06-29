@@ -1,0 +1,164 @@
+{
+  "articles": [
+    {
+      "id": "1",
+      "title": "Understanding Your Recovery Journey",
+      "authorName": "Dr. Recovery Expert",
+      "heroImageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800",
+      "blurb": "A comprehensive guide to understanding what to expect during your recovery process.",
+      "tags": [
+        "recovery",
+        "education",
+        "beginner"
+      ],
+      "published": true,
+      "createdAt": "2024-01-15T10:00:00Z",
+      "updatedAt": "2024-01-15T10:00:00Z",
+      "content": [
+        {
+          "type": "heading",
+          "text": "Welcome to Your Recovery Journey",
+          "level": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "Recovery after surgery is a unique journey for each person. Understanding what to expect can help you feel more prepared and confident as you heal."
+        },
+        {
+          "type": "heading",
+          "text": "What to Expect in the First Week",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "The first week after surgery is crucial for your recovery. You may experience some discomfort, but this is normal and expected."
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "text": "Rest as much as possible"
+            },
+            {
+              "text": "Follow your doctor's instructions carefully"
+            },
+            {
+              "text": "Take prescribed medications on schedule"
+            },
+            {
+              "text": "Keep your incision site clean and dry"
+            }
+          ],
+          "style": "unordered"
+        },
+        {
+          "type": "quote",
+          "text": "Recovery is not a race. It's a journey that requires patience, self-care, and trust in your body's natural healing abilities.",
+          "author": "Dr. Recovery Expert"
+        },
+        {
+          "type": "heading",
+          "text": "Tracking Your Progress",
+          "level": 2
+        },
+        {
+          "type": "paragraph",
+          "text": "Using this app to track your mood, milestones, and daily activities can help you see your progress over time and stay motivated."
+        },
+        {
+          "type": "image",
+          "url": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800",
+          "altText": "Person doing gentle exercises during recovery"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember to take it one day at a time. Recovery is a journey, not a destination."
+        },
+        {
+          "type": "code",
+          "language": "javascript",
+          "code": "// Example: Tracking daily mood\nconst trackMood = (mood, notes) => {\n  const entry = {\n    date: new Date(),\n    mood: mood,\n    notes: notes\n  };\n  \n  // Save to local storage\n  saveMoodEntry(entry);\n  \n  return entry;\n};"
+        },
+        {
+          "type": "paragraph",
+          "text": "This app helps you track your recovery progress with simple, effective tools."
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Managing Pain During Recovery",
+      "authorName": "Dr. Recovery Expert",
+      "heroImageUrl": "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800",
+      "blurb": "Effective strategies for managing pain and discomfort during your recovery period.",
+      "tags": [
+        "pain-management",
+        "recovery",
+        "tips"
+      ],
+      "published": true,
+      "createdAt": "2024-01-16T10:00:00Z",
+      "updatedAt": "2024-01-16T10:00:00Z",
+      "content": [
+        {
+          "type": "heading",
+          "text": "Understanding Pain After Surgery",
+          "level": 1
+        },
+        {
+          "type": "paragraph",
+          "text": "Pain is a natural part of the healing process, but there are many ways to manage it effectively and safely."
+        },
+        {
+          "type": "heading",
+          "text": "Medication Management",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "text": "Take medications exactly as prescribed"
+            },
+            {
+              "text": "Don't skip doses, even if you're feeling better"
+            },
+            {
+              "text": "Keep a medication schedule"
+            },
+            {
+              "text": "Contact your doctor if pain is severe or unexpected"
+            }
+          ],
+          "style": "ordered"
+        },
+        {
+          "type": "paragraph",
+          "text": "Remember that everyone's pain tolerance is different. What works for one person may not work for another."
+        }
+      ]
+    },
+    {
+      "id": "1755335903498",
+      "title": "Surgery Day: What to Expect...",
+      "authorName": "ewfefe",
+      "authorBio": "dfef",
+      "blurb": "ewfefwef",
+      "tags": [],
+      "published": true,
+      "createdAt": "2025-08-16T09:18:23.498Z",
+      "updatedAt": "2025-08-17T07:00:05.684Z",
+      "content": [
+        {
+          "type": "heading",
+          "text": "test2333",
+          "level": 2
+        },
+        {
+          "type": "rich-text",
+          "text": "efetttee"
+        }
+      ]
+    }
+  ]
+}

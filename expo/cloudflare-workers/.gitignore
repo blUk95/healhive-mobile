@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+wrangler.local.toml
+dist/
+*.log
+.DS_Store
+
+SECRETS.txt

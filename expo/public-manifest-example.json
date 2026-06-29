@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "lastUpdated": "2025-10-15T00:00:00Z",
+  "tracks": [
+    {
+      "id": "ambient-loop",
+      "url": "https://audio.healhiveapp.com/ambient_loop_v1_2m.m4a",
+      "label": "Ambient Loop (2m)"
+    },
+    {
+      "id": "forest-sounds",
+      "url": "https://audio.healhiveapp.com/forest-sounds_v1_46m.m4a",
+      "label": "Forest Sounds (46m)"
+    },
+    {
+      "id": "night-rain",
+      "url": "https://audio.healhiveapp.com/night-rain_v1_95m.m4a",
+      "label": "Night Rain (95m)"
+    }
+  ]
+}

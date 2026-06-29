@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles Admin</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .article-list {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .article-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .article-item:hover {
+            background-color: #f8f9fa;
+        }
+        .article-item h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .article-item p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .article-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .content-blocks {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        .content-block {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .block-type {
+            font-weight: 600;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .hidden {
+            display: none;
+        }
+        .tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-height: 40px;
+        }
+        .tag {
+            background: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .tag-remove {
+            margin-left: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Articles Admin</h1>
+        <p>Edit articles for your recovery app. Changes are saved locally.</p>
+    </div>
+
+    <div class="article-list">
+        <h2>Articles</h2>
+        <button class="btn" onclick="createNewArticle()">Create New Article</button>
+        <div id="articlesList"></div>
+    </div>
+
+    <div class="article-form hidden" id="articleForm">
+        <h2 id="formTitle">Edit Article</h2>
+        
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="authorName">Author Name</label>
+            <input type="text" id="authorName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="heroImageUrl">Hero Image URL</label>
+            <input type="url" id="heroImageUrl">
+        </div>
+
+        <div class="form-group">
+            <label for="blurb">Blurb</label>
+            <textarea id="blurb" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="tags">Tags (comma-separated)</label>
+            <input type="text" id="tags" placeholder="recovery, education, beginner">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" id="published"> Published
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>Content Blocks</label>
+            <div class="content-blocks" id="contentBlocks">
+                <button class="btn" onclick="addContentBlock('paragraph')">Add Paragraph</button>
+                <button class="btn" onclick="addContentBlock('heading')">Add Heading</button>
+                <button class="btn" onclick="addContentBlock('list')">Add List</button>
+                <button class="btn" onclick="addContentBlock('quote')">Add Quote</button>
+                <button class="btn" onclick="addContentBlock('image')">Add Image</button>
+                <button class="btn" onclick="addContentBlock('code')">Add Code</button>
+                <button class="btn" onclick="addContentBlock('rich_text')">Add Rich Text</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <button class="btn" onclick="saveArticle()">Save Article</button>
+            <button class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+            <button class="btn btn-danger" onclick="deleteArticle()" id="deleteBtn">Delete Article</button>
+        </div>
+    </div>
+
+    <script>
+        let articles = [];
+        let currentArticleId = null;
+        
+        // Simple validation functions (since we can't use Zod in browser)
+        function validateContentBlock(block) {
+            const requiredFields = {
+                paragraph: ['type', 'text'],
+                heading: ['type', 'text', 'level'],
+                list: ['type', 'style', 'items'],
+                quote: ['type', 'text', 'author'],
+                image: ['type', 'url'],
+                code: ['type', 'language', 'code'],
+                rich_text: ['type', 'text']
+            };
+            
+            const fields = requiredFields[block.type];
+            if (!fields) return false;
+            
+            return fields.every(field => block[field] !== undefined && block[field] !== '');
+        }
+        
+        function validateArticle(article) {
+            if (!article.title || article.title.trim() === '') {
+                alert('Article title is required');
+                return false;
+            }
+            
+            if (!article.content || !Array.isArray(article.content) || article.content.length === 0) {
+                alert('Article must have at least one content block');
+                return false;
+            }
+            
+            for (let block of article.content) {
+                if (!validateContentBlock(block)) {
+                    alert(`Invalid content block: ${block.type}`);
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        // Load articles from JSON file
+        async function loadArticles() {
+            try {
+                const response = await fetch('../data/articles.json');
+                const data = await response.json();
+                articles = data.articles;
+                renderArticlesList();
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                // Create sample data if file doesn't exist
+                articles = [];
+            }
+        }
+
+        // Render articles list
+        function renderArticlesList() {
+            const container = document.getElementById('articlesList');
+            container.innerHTML = '';
+
+            articles.forEach(article => {
+                const div = document.createElement('div');
+                div.className = 'article-item';
+                div.onclick = () => editArticle(article.id);
+                div.innerHTML = `
+                    <h3>${article.title}</h3>
+                    <p><strong>Author:</strong> ${article.authorName}</p>
+                    <p><strong>Status:</strong> ${article.published ? 'Published' : 'Draft'}</p>
+                    <p><strong>Tags:</strong> ${article.tags?.join(', ') || 'None'}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Create new article
+        function createNewArticle() {
+            currentArticleId = null;
+            document.getElementById('formTitle').textContent = 'Create New Article';
+            document.getElementById('deleteBtn').classList.add('hidden');
+            
+            // Clear form
+            document.getElementById('title').value = '';
+            document.getElementById('authorName').value = '';
+            document.getElementById('heroImageUrl').value = '';
+            document.getElementById('blurb').value = '';
+            document.getElementById('tags').value = '';
+            document.getElementById('published').checked = false;
+            document.getElementById('contentBlocks').innerHTML = `
+                <button class="btn" onclick="addContentBlock('paragraph')">Add Paragraph</button>
+                <button class="btn" onclick="addContentBlock('heading')">Add Heading</button>
+                <button class="btn" onclick="addContentBlock('list')">Add List</button>
+                <button class="btn" onclick="addContentBlock('quote')">Add Quote</button>
+            `;
+            
+            document.getElementById('articleForm').classList.remove('hidden');
+        }
+
+        // Edit article
+        function editArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            currentArticleId = id;
+            document.getElementById('formTitle').textContent = 'Edit Article';
+            document.getElementById('deleteBtn').classList.remove('hidden');
+            
+            // Fill form
+            document.getElementById('title').value = article.title;
+            document.getElementById('authorName').value = article.authorName;
+            document.getElementById('heroImageUrl').value = article.heroImageUrl || '';
+            document.getElementById('blurb').value = article.blurb || '';
+            document.getElementById('tags').value = article.tags?.join(', ') || '';
+            document.getElementById('published').checked = article.published;
+            
+            // Render content blocks
+            renderContentBlocks(article.content);
+            
+            document.getElementById('articleForm').classList.remove('hidden');
+        }
+
+        // Add content block
+        function addContentBlock(type) {
+            const container = document.getElementById('contentBlocks');
+            const blockDiv = document.createElement('div');
+            blockDiv.className = 'content-block';
+            
+            let html = `<div class="block-type">${type.charAt(0).toUpperCase() + type.slice(1)}</div>`;
+            
+            switch(type) {
+                case 'paragraph':
+                    html += `<textarea placeholder="Enter paragraph text..." rows="3"></textarea>`;
+                    break;
+                case 'heading':
+                    html += `
+                        <input type="text" placeholder="Heading text..." style="margin-bottom: 5px;">
+                        <select>
+                            <option value="1">Level 1</option>
+                            <option value="2">Level 2</option>
+                            <option value="3">Level 3</option>
+                        </select>
+                    `;
+                    break;
+                case 'list':
+                    html += `
+                        <select style="margin-bottom: 5px;">
+                            <option value="unordered">Unordered</option>
+                            <option value="ordered">Ordered</option>
+                        </select>
+                        <textarea placeholder="Enter list items, one per line..."></textarea>
+                    `;
+                    break;
+                case 'quote':
+                    html += `
+                        <textarea placeholder="Quote text..." rows="3" style="margin-bottom: 5px;"></textarea>
+                        <input type="text" placeholder="Author name...">
+                    `;
+                    break;
+                case 'image':
+                    html += `
+                        <input type="url" placeholder="Image URL..." style="margin-bottom: 5px;">
+                        <input type="text" placeholder="Alt text (optional)...">
+                    `;
+                    break;
+                case 'code':
+                    html += `
+                        <input type="text" placeholder="Language (e.g., javascript, python)..." style="margin-bottom: 5px;">
+                        <textarea placeholder="Code..." rows="6"></textarea>
+                    `;
+                    break;
+                case 'rich_text':
+                    html += `
+                        <textarea placeholder="Rich text content..." rows="4"></textarea>
+                    `;
+                    break;
+            }
+            
+            html += `<button class="btn btn-danger" onclick="this.parentElement.remove()">Remove</button>`;
+            blockDiv.innerHTML = html;
+            container.appendChild(blockDiv);
+        }
+
+        // Render content blocks
+        function renderContentBlocks(content) {
+            const container = document.getElementById('contentBlocks');
+            container.innerHTML = `
+                <button class="btn" onclick="addContentBlock('paragraph')">Add Paragraph</button>
+                <button class="btn" onclick="addContentBlock('heading')">Add Heading</button>
+                <button class="btn" onclick="addContentBlock('list')">Add List</button>
+                <button class="btn" onclick="addContentBlock('quote')">Add Quote</button>
+                <button class="btn" onclick="addContentBlock('image')">Add Image</button>
+                <button class="btn" onclick="addContentBlock('code')">Add Code</button>
+                <button class="btn" onclick="addContentBlock('rich_text')">Add Rich Text</button>
+            `;
+            
+            if (content) {
+                content.forEach(block => {
+                    const blockDiv = document.createElement('div');
+                    blockDiv.className = 'content-block';
+                    
+                    let html = `<div class="block-type">${block.type.charAt(0).toUpperCase() + block.type.slice(1)}</div>`;
+                    
+                    switch(block.type) {
+                        case 'paragraph':
+                            html += `<textarea rows="3">${block.text}</textarea>`;
+                            break;
+                        case 'heading':
+                            html += `
+                                <input type="text" value="${block.text}" style="margin-bottom: 5px;">
+                                <select>
+                                    <option value="1" ${block.level === 1 ? 'selected' : ''}>Level 1</option>
+                                    <option value="2" ${block.level === 2 ? 'selected' : ''}>Level 2</option>
+                                    <option value="3" ${block.level === 3 ? 'selected' : ''}>Level 3</option>
+                                </select>
+                            `;
+                            break;
+                        case 'list':
+                            html += `
+                                <select style="margin-bottom: 5px;">
+                                    <option value="unordered" ${block.style === 'unordered' ? 'selected' : ''}>Unordered</option>
+                                    <option value="ordered" ${block.style === 'ordered' ? 'selected' : ''}>Ordered</option>
+                                </select>
+                                <textarea rows="3">${block.items.map(item => item.text).join('\n')}</textarea>
+                            `;
+                            break;
+                        case 'quote':
+                            html += `
+                                <textarea rows="3" style="margin-bottom: 5px;">${block.text}</textarea>
+                                <input type="text" value="${block.author}">
+                            `;
+                            break;
+                        case 'image':
+                            html += `
+                                <input type="url" value="${block.url}" style="margin-bottom: 5px;">
+                                <input type="text" value="${block.altText || ''}" placeholder="Alt text (optional)...">
+                            `;
+                            break;
+                        case 'code':
+                            html += `
+                                <input type="text" value="${block.language}" style="margin-bottom: 5px;">
+                                <textarea rows="6">${block.code}</textarea>
+                            `;
+                            break;
+                        case 'rich_text':
+                            html += `
+                                <textarea rows="4">${typeof block.text === 'string' ? block.text : JSON.stringify(block.text)}</textarea>
+                            `;
+                            break;
+                    }
+                    
+                    html += `<button class="btn btn-danger" onclick="this.parentElement.remove()">Remove</button>`;
+                    blockDiv.innerHTML = html;
+                    container.appendChild(blockDiv);
+                });
+            }
+        }
+
+        // Save article
+        function saveArticle() {
+            const article = {
+                id: currentArticleId || Date.now().toString(),
+                title: document.getElementById('title').value,
+                authorName: document.getElementById('authorName').value,
+                heroImageUrl: document.getElementById('heroImageUrl').value,
+                blurb: document.getElementById('blurb').value,
+                tags: document.getElementById('tags').value.split(',').map(tag => tag.trim()).filter(tag => tag),
+                published: document.getElementById('published').checked,
+                createdAt: currentArticleId ? articles.find(a => a.id === currentArticleId)?.createdAt : new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                content: getContentBlocks()
+            };
+
+            // Validate article before saving
+            if (!validateArticle(article)) {
+                return;
+            }
+
+            if (currentArticleId) {
+                const index = articles.findIndex(a => a.id === currentArticleId);
+                articles[index] = article;
+            } else {
+                articles.push(article);
+            }
+
+            saveToFile();
+            renderArticlesList();
+            cancelEdit();
+        }
+
+        // Get content blocks from form
+        function getContentBlocks() {
+            const blocks = [];
+            const blockElements = document.querySelectorAll('.content-block');
+            
+            blockElements.forEach(block => {
+                const type = block.querySelector('.block-type').textContent.toLowerCase();
+                const inputs = block.querySelectorAll('input, textarea, select');
+                
+                switch(type) {
+                    case 'paragraph':
+                        blocks.push({
+                            type: 'paragraph',
+                            text: inputs[0].value
+                        });
+                        break;
+                    case 'heading':
+                        blocks.push({
+                            type: 'heading',
+                            text: inputs[0].value,
+                            level: parseInt(inputs[1].value)
+                        });
+                        break;
+                    case 'list':
+                        const items = inputs[1].value.split('\n').map(text => ({ text: text.trim() })).filter(item => item.text);
+                        blocks.push({
+                            type: 'list',
+                            items: items,
+                            style: inputs[0].value
+                        });
+                        break;
+                                            case 'quote':
+                            blocks.push({
+                                type: 'quote',
+                                text: inputs[0].value,
+                                author: inputs[1].value
+                            });
+                            break;
+                        case 'image':
+                            blocks.push({
+                                type: 'image',
+                                url: inputs[0].value,
+                                altText: inputs[1].value || undefined
+                            });
+                            break;
+                        case 'code':
+                            blocks.push({
+                                type: 'code',
+                                language: inputs[0].value,
+                                code: inputs[1].value
+                            });
+                            break;
+                        case 'rich_text':
+                            blocks.push({
+                                type: 'rich_text',
+                                text: inputs[0].value
+                            });
+                            break;
+                }
+            });
+            
+            return blocks;
+        }
+
+        // Delete article
+        function deleteArticle() {
+            if (!currentArticleId) return;
+            
+            if (confirm('Are you sure you want to delete this article?')) {
+                articles = articles.filter(a => a.id !== currentArticleId);
+                saveToFile();
+                renderArticlesList();
+                cancelEdit();
+            }
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+            document.getElementById('articleForm').classList.add('hidden');
+            currentArticleId = null;
+        }
+
+        // Save to file (this would need a backend in production)
+        function saveToFile() {
+            const data = { articles: articles };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'articles.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            alert('Articles saved! Download the JSON file and replace data/articles.json in your project.');
+        }
+
+        // Load articles on page load
+        loadArticles();
+    </script>
+</body>
+</html>

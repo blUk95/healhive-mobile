@@ -1,0 +1,153 @@
+{
+  "videos": [
+    {
+      "id": "calm-breathing",
+      "title": "Calm Breathing",
+      "description": "Gentle breathing technique for immediate calm and relaxation",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "1e5fa3aca921b29dadb50f25f3dfe7b3" },
+        { "label": "5 min", "value": 300, "videoId": "67b9d048e45b3e64cce64fbc261a1abf" }
+      ],
+      "tags": ["relaxation"],
+      "icon": "Cloud"
+    },
+    {
+      "id": "relaxation-breathing",
+      "title": "Relaxation Breathing",
+      "description": "Deep relaxation technique for stress relief and peace",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "75e851b410d1e92bf30906eb0552d072" },
+        { "label": "5 min", "value": 300, "videoId": "c180683bf0f61f95581a2c9b77544ce4" }
+      ],
+      "tags": ["relaxation"],
+      "icon": "Smile"
+    },
+    {
+      "id": "sleep-breathing",
+      "title": "Sleep Breathing",
+      "description": "Breathing pattern designed to help you fall asleep naturally",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "003fb4e78f50f2976e6cdafb7591fd30" },
+        { "label": "5 min", "value": 300, "videoId": "6f58bf21422098a8678ea3905fdb21bf" }
+      ],
+      "tags": ["sleep"],
+      "icon": "Moon"
+    },
+    {
+      "id": "unwind-breathing",
+      "title": "Unwind Breathing",
+      "description": "Release tension and unwind with this breathing technique",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "31f47db7f00fc16313b877b653569115" },
+        { "label": "5 min", "value": 300, "videoId": "14ea65099f7add138eae0e4155494e50" }
+      ],
+      "tags": ["relaxation"],
+      "icon": "Leaf"
+    },
+    {
+      "id": "dream-breathing",
+      "title": "Dream Breathing",
+      "description": "Deep breathing for peaceful dreams and restful sleep",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "6179c0b8a5a75cedf170eaf8e8a9161b" },
+        { "label": "5 min", "value": 300, "videoId": "d265a6325a14af68d812c244a1e60359" }
+      ],
+      "tags": ["sleep"],
+      "icon": "Moon"
+    },
+    {
+      "id": "alert-breathing",
+      "title": "Alert Breathing",
+      "description": "Energizing breath technique for focus and alertness",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "8381cf2c687beb5a73524f09eb653a6d" },
+        { "label": "5 min", "value": 300, "videoId": "54e3c7326565ec2c3815735b92f80cba" }
+      ],
+      "tags": ["focus"],
+      "icon": "Zap"
+    },
+    {
+      "id": "focus-breathing",
+      "title": "Focus Breathing",
+      "description": "Advanced technique for deep concentration and mental clarity",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "ccd9a7d3edece25bea8abd209394fe85" },
+        { "label": "5 min", "value": 300, "videoId": "23e6bf104d6f471b868e85228718cadb" }
+      ],
+      "tags": ["focus"],
+      "icon": "Target"
+    },
+    {
+      "id": "destress-breathing",
+      "title": "Destress Breathing",
+      "description": "Powerful stress relief technique for challenging moments",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "86e6b05139a8557041b26f2f644bdf69" },
+        { "label": "5 min", "value": 300, "videoId": "dfb32484ce31a07549bc7adae50e346d" }
+      ],
+      "tags": ["relaxation"],
+      "icon": "Cloud"
+    },
+    {
+      "id": "stamina-breathing",
+      "title": "Stamina Breathing",
+      "description": "Build endurance and energy with this advanced breathing pattern",
+      "durations": [
+        { "label": "1 min", "value": 60, "videoId": "3ffece0a157c7f7a5405cadd4be8b183" },
+        { "label": "5 min", "value": 300, "videoId": "ee2a91a4b0563724fbe5de1f0e3f7631" }
+      ],
+      "tags": ["focus"],
+      "icon": "Flame"
+    }
+  ],
+  "tags": [
+    "relaxation",
+    "sleep",
+    "focus"
+  ],
+  "audioTracks": {
+    "no-sound": {
+      "name": "No Sound",
+      "description": "Silent breathing exercise",
+      "filename": null,
+      "icon": "VolumeX",
+      "color": "#95A5A6"
+    },
+
+    "ambient": {
+      "name": "Ambient",
+      "description": "Soothing ambient sounds for deep relaxation",
+      "filename": "DarkAmbient.m4a",
+      "icon": "Radio",
+      "color": "#50C878"
+    },
+    "piano": {
+      "name": "Piano",
+      "description": "Gentle piano music for peaceful moments",
+      "filename": "Piano.m4a",
+      "icon": "Piano",
+      "color": "#9B59B6"
+    },
+    "forest": {
+      "name": "Forest",
+      "description": "Nature sounds from a peaceful forest",
+      "filename": "Forest.m4a",
+      "icon": "Trees",
+      "color": "#27AE60"
+    },
+    "wind-chimes": {
+      "name": "Wind Chimes",
+      "description": "Healing sounds of wind chimes",
+      "filename": "Wind Chimes.m4a",
+      "icon": "Bell",
+      "color": "#F39C12"
+    },
+    "birds": {
+      "name": "Birds",
+      "description": "Cheerful bird sounds for energy and alertness",
+      "filename": "Birds.m4a",
+      "icon": "Bird",
+      "color": "#E74C3C"
+    }
+  }
+}

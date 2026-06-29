@@ -1,0 +1,119 @@
+{
+  "name": "healhive-mobile",
+  "main": "expo-router/entry",
+  "version": "1.1.0",
+  "scripts": {
+    "start": "npx expo start --dev-client",
+    "start-tunnel": "npx expo start --tunnel --dev-client",
+    "start-web": "npx expo start --web --tunnel",
+    "start-web-dev": "DEBUG=expo* npx expo start --web --tunnel",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "test": "npx jest",
+    "smoke": "npx jest --runInBand __tests__/store.slices.smoke.test.ts __tests__/date.test.ts",
+    "detox:build": "detox build --configuration ios.se",
+    "detox:test": "detox test --configuration ios.se",
+    "detox:test:all": "detox test --configuration ios.se ios.13mini ios.15 ios.15ProMax",
+    "detox:test:ci": "detox test --configuration ios.se --headless"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.27.6",
+    "@expo-google-fonts/hanken-grotesk": "^0.4.3",
+    "@expo-google-fonts/newsreader": "^0.4.1",
+    "@expo/vector-icons": "^14.1.0",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "@react-native-community/datetimepicker": "^8.4.1",
+    "@react-navigation/native": "^7.1.6",
+    "@supabase/supabase-js": "^2.50.3",
+    "expo": "~53.0.27",
+    "expo-audio": "~0.4.9",
+    "expo-blur": "~14.1.4",
+    "expo-clipboard": "~7.1.4",
+    "expo-constants": "~17.1.4",
+    "expo-dev-client": "~5.2.4",
+    "expo-file-system": "^18.1.11",
+    "expo-font": "~13.3.0",
+    "expo-haptics": "~14.1.4",
+    "expo-image": "~2.4.1",
+    "expo-image-picker": "~16.1.4",
+    "expo-keep-awake": "~14.1.4",
+    "expo-linear-gradient": "~14.1.4",
+    "expo-linking": "~7.1.4",
+    "expo-notifications": "~0.31.5",
+    "expo-router": "~5.1.11",
+    "expo-splash-screen": "~0.30.7",
+    "expo-sqlite": "^15.2.14",
+    "expo-status-bar": "~2.2.3",
+    "expo-store-review": "~8.1.5",
+    "expo-symbols": "~0.4.4",
+    "expo-system-ui": "~5.0.11",
+    "expo-updates": "~0.28.18",
+    "expo-video": "~2.2.2",
+    "expo-web-browser": "~14.2.0",
+    "lucide-react-native": "^0.525.0",
+    "nativewind": "^4.1.23",
+    "posthog-react-native": "^4.44.2",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-native": "^0.79.5",
+    "react-native-chart-kit": "^6.12.0",
+    "react-native-gesture-handler": "~2.24.0",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
+    "react-native-keyboard-controller": "^1.21.8",
+    "react-native-reanimated": "~3.17.4",
+    "react-native-safe-area-context": "5.4.0",
+    "react-native-screens": "~4.11.1",
+    "react-native-svg": "15.11.2",
+    "react-native-vector-icons": "^10.3.0",
+    "react-native-view-shot": "4.0.3",
+    "react-native-web": "^0.20.0",
+    "tinycolor2": "^1.6.0",
+    "zod": "^4.0.17",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@expo/ngrok": "^4.1.0",
+    "@types/jest": "^29.5.0",
+    "@types/react": "~19.0.10",
+    "detox": "^20.11.0",
+    "jest": "^29.7.0",
+    "jest-circus": "^29.7.0",
+    "jest-expo": "~53.0.14",
+    "ts-jest": "^29.1.0",
+    "typescript": "~5.8.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.(ts|tsx)"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1",
+      "^react-native$": "<rootDir>/node_modules/react-native/jest/setup.js"
+    },
+    "transformIgnorePatterns": [
+      "node_modules/(?!(react-native|@react-native|expo|@expo|@react-navigation)/)"
+    ]
+  },
+  "expo": {
+    "doctor": {
+      "reactNativeDirectoryCheck": {
+        "exclude": [
+          "react-native-chart-kit"
+        ],
+        "listUnknownPackages": false
+      }
+    },
+    "install": {
+      "exclude": [
+        "react-native"
+      ]
+    }
+  },
+  "private": true
+}

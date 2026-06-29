@@ -1,0 +1,48 @@
+# Cloudflare Workers Configuration
+# Deploy with: wrangler deploy
+
+# ============================================================================
+# Worker A: Images Direct Upload
+# ============================================================================
+
+name = "articles-images-worker"
+main = "worker-images.ts"
+compatibility_date = "2024-01-01"
+
+# Routes - Update with your actual domain
+# routes = [
+#   { pattern = "yourdomain.com/images/*", zone_name = "yourdomain.com" }
+# ]
+
+# Secrets (set with: wrangler secret put <NAME>)
+# wrangler secret put CLOUDFLARE_ACCOUNT_ID
+# wrangler secret put CLOUDFLARE_IMAGES_TOKEN
+# wrangler secret put EDITOR_ORIGIN
+
+[env.production]
+name = "articles-images-worker"
+vars = { ENVIRONMENT = "production" }
+
+[env.staging]
+name = "articles-images-worker-staging"
+vars = { ENVIRONMENT = "staging" }
+
+# ============================================================================
+# Worker B: Content Management
+# ============================================================================
+
+# NOTE: This worker is deployed separately with:
+# npx wrangler deploy worker-content.ts --name articles-content-worker
+
+# To configure R2 for content worker, create a separate wrangler-content.toml file
+# Or add R2 binding when deploying
+
+# ============================================================================
+# Development
+# ============================================================================
+
+# Run locally with: wrangler dev
+
+# Note: You'll need to create a wrangler.local.toml for local development
+# with test credentials and bucket bindings
+

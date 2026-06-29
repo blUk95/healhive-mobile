@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Articles Editor - healhive</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        
+        .header p {
+            margin: 5px 0 0 0;
+            color: #666;
+        }
+        
+        .articles-list {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .article-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .article-item:hover {
+            border-color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.1);
+        }
+        
+        .article-item.active {
+            border-color: #007bff;
+            background-color: #f8f9ff;
+        }
+        
+        .article-item h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .article-item p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .article-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 5px;
+        }
+        
+        .status-draft {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-published {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .editor-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .editor-header {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+        
+        .editor-form {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .content-blocks {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .content-block {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .block-type {
+            font-weight: 600;
+            color: #007bff;
+            font-size: 14px;
+        }
+        
+        .block-controls {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .rich-text-editor {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .rich-text-toolbar {
+            background: #f8f9fa;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .rich-text-toolbar button {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 4px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        
+        .rich-text-toolbar button:hover {
+            background: #e9ecef;
+        }
+        
+        .rich-text-toolbar button.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        
+        .rich-text-toolbar select {
+            padding: 4px 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        
+        .mobile-tips {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .mobile-tips h4 {
+            margin: 0 0 8px 0;
+            color: #1976d2;
+            font-size: 14px;
+        }
+        
+        .mobile-tips ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .mobile-tips li {
+            margin-bottom: 4px;
+            color: #424242;
+        }
+        
+        .rich-text-content {
+            min-height: 100px;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .rich-text-content:focus {
+            background-color: #f8f9fa;
+        }
+        
+        .link-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 10000;
+            min-width: 300px;
+        }
+        
+        .link-dialog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+        }
+        
+        .link-dialog h4 {
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        
+        .link-dialog input, .link-dialog select {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .link-dialog-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .auto-save-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .auto-save-indicator.show {
+            opacity: 1;
+        }
+        
+        .preview-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            border-left: 1px solid #e0e0e0;
+            overflow-y: auto;
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+        
+        .preview-panel.show {
+            transform: translateX(0);
+        }
+        
+        .preview-header {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+        
+        .preview-content {
+            padding: 20px;
+        }
+        
+        .preview-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            z-index: 1001;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .image-preview {
+            max-width: 200px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            display: block;
+        }
+        
+        .upload-hint {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #1565c0;
+        }
+        
+        .upload-hint strong {
+            color: #0d47a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="auto-save-indicator" id="autoSaveIndicator">Auto-saved!</div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="header">
+                <h1>Articles Editor</h1>
+                <p>Manage your recovery articles</p>
+                <button class="btn" onclick="createNewArticle()">+ New Article</button>
+            </div>
+            <div class="articles-list" id="articlesList">
+                <!-- Articles will be loaded here -->
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="editor-container" id="editorContainer">
+                <div class="empty-state">
+                    <h3>No Article Selected</h3>
+                    <p>Select an article from the sidebar or create a new one to start editing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="preview-panel" id="previewPanel">
+        <div class="preview-header">
+            <h3>Live Preview</h3>
+            <button class="preview-close" onclick="closePreview()">&times;</button>
+        </div>
+        <div class="preview-content" id="previewContent">
+            <!-- Preview content will be rendered here -->
+        </div>
+    </div>
+
+    <!-- Link Dialog Overlay -->
+    <div class="link-dialog-overlay hidden" id="linkDialogOverlay"></div>
+
+    <script>
+        // Cloudflare Images Configuration
+        const CLOUDFLARE_CONFIG = {
+            ACCOUNT_ID: 'YOUR_CF_ACCOUNT_ID',
+            API_TOKEN: 'YOUR_CF_API_TOKEN',
+            API_BASE_URL: 'https://api.cloudflare.com/client/v4',
+            
+            getUploadUrl: function() {
+                return `${this.API_BASE_URL}/accounts/${this.ACCOUNT_ID}/images/v1`;
+            },
+            
+            getImageUrl: function(imageId, variant = 'public') {
+                return `https://imagedelivery.net/${this.ACCOUNT_ID}/${imageId}/${variant}`;
+            }
+        };
+        
+        let articles = [];
+        let currentArticleId = null;
+        let autoSaveTimer = null;
+        let isPreviewVisible = false;
+        
+        // Upload image to Cloudflare Images
+        async function uploadImageToCloudflare(file, progressCallback) {
+            try {
+                // Validate file
+                if (!file.type.startsWith('image/')) {
+                    throw new Error('Please select an image file');
+                }
+                
+                // Check file size (10MB limit)
+                if (file.size > 10 * 1024 * 1024) {
+                    throw new Error('Image file size must be less than 10MB');
+                }
+                
+                // Create form data
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                // Show uploading state
+                if (progressCallback) progressCallback(0);
+                
+                // Upload to Cloudflare
+                const response = await fetch(CLOUDFLARE_CONFIG.getUploadUrl(), {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${CLOUDFLARE_CONFIG.API_TOKEN}`
+                    },
+                    body: formData
+                });
+                
+                if (progressCallback) progressCallback(100);
+                
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.errors?.[0]?.message || 'Upload failed');
+                }
+                
+                const data = await response.json();
+                
+                if (!data.success || !data.result) {
+                    throw new Error('Upload failed - no result returned');
+                }
+                
+                // Return the image URL
+                const imageId = data.result.id;
+                const imageUrl = CLOUDFLARE_CONFIG.getImageUrl(imageId);
+                
+                return {
+                    success: true,
+                    imageId: imageId,
+                    imageUrl: imageUrl,
+                    variants: data.result.variants || []
+                };
+                
+            } catch (error) {
+                console.error('Upload error:', error);
+                return {
+                    success: false,
+                    error: error.message
+                };
+            }
+        }
+        
+        // Handle image upload from file input
+        async function handleImageUpload(input, targetInput) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Show uploading indicator
+            const uploadBtn = input.nextElementSibling;
+            const originalText = uploadBtn ? uploadBtn.textContent : '';
+            if (uploadBtn) uploadBtn.textContent = 'Uploading...';
+            
+            // Upload to Cloudflare
+            const result = await uploadImageToCloudflare(file, (progress) => {
+                if (uploadBtn) uploadBtn.textContent = `Uploading ${progress}%...`;
+            });
+            
+            // Reset button
+            if (uploadBtn) uploadBtn.textContent = originalText;
+            
+            if (result.success) {
+                // Set the image URL in the target input
+                targetInput.value = result.imageUrl;
+                
+                // Show preview if it's an image
+                showImagePreview(targetInput, result.imageUrl);
+                
+                // Trigger auto-save
+                scheduleAutoSave();
+                
+                // Show success message
+                showNotification('✅ Image uploaded successfully!', 'success');
+            } else {
+                showNotification(`❌ Upload failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Show image preview
+        function showImagePreview(input, imageUrl) {
+            // Find or create preview element
+            let preview = input.nextElementSibling;
+            if (!preview || !preview.classList.contains('image-preview')) {
+                preview = document.createElement('img');
+                preview.className = 'image-preview';
+                preview.style.maxWidth = '200px';
+                preview.style.marginTop = '10px';
+                preview.style.borderRadius = '4px';
+                input.parentNode.insertBefore(preview, input.nextSibling);
+            }
+            preview.src = imageUrl;
+            preview.style.display = 'block';
+        }
+        
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : '#dc3545'};
+                color: white;
+                padding: 12px 20px;
+                border-radius: 4px;
+                font-size: 14px;
+                z-index: 10000;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transition = 'opacity 0.3s';
+                notification.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+        
+        // Handle author image upload
+        async function handleAuthorImageUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const authorImageUrlInput = document.getElementById('authorImageUrl');
+            const authorImagePreview = document.getElementById('authorImagePreview');
+            
+            // Show uploading indicator
+            const uploadBtn = input.nextElementSibling;
+            const originalText = uploadBtn.textContent;
+            uploadBtn.textContent = 'Uploading...';
+            uploadBtn.disabled = true;
+            
+            // Upload to Cloudflare
+            const result = await uploadImageToCloudflare(file, (progress) => {
+                uploadBtn.textContent = `Uploading ${progress}%...`;
+            });
+            
+            // Reset button
+            uploadBtn.textContent = originalText;
+            uploadBtn.disabled = false;
+            
+            if (result.success) {
+                // Set the image URL
+                authorImageUrlInput.value = result.imageUrl;
+                
+                // Show preview
+                authorImagePreview.src = result.imageUrl;
+                authorImagePreview.style.display = 'block';
+                
+                // Trigger auto-save
+                scheduleAutoSave();
+                
+                // Show success message
+                showNotification('✅ Author photo uploaded successfully!', 'success');
+            } else {
+                showNotification(`❌ Upload failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Load articles from JSON file
+        async function loadArticles() {
+            try {
+                const response = await fetch('../data/articles.json');
+                const data = await response.json();
+                articles = data.articles || [];
+                renderArticlesList();
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                articles = [];
+                renderArticlesList();
+            }
+        }
+
+        // Render articles list
+        function renderArticlesList() {
+            const container = document.getElementById('articlesList');
+            container.innerHTML = '';
+
+            if (articles.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h3>No Articles</h3><p>Create your first article to get started.</p></div>';
+                return;
+            }
+
+            articles.forEach(article => {
+                const div = document.createElement('div');
+                div.className = `article-item ${article.id === currentArticleId ? 'active' : ''}`;
+                div.onclick = () => editArticle(article.id);
+                div.innerHTML = `
+                    <h3>${article.title || 'Untitled'}</h3>
+                    <p><strong>Author:</strong> ${article.authorName || 'Unknown'}${article.authorBio ? ` - ${article.authorBio}` : ''}</p>
+                    <p><strong>Updated:</strong> ${new Date(article.updatedAt || article.createdAt).toLocaleDateString()}</p>
+                    <span class="article-status status-${article.published ? 'published' : 'draft'}">
+                        ${article.published ? 'Published' : 'Draft'}
+                    </span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Create new article
+        function createNewArticle() {
+            currentArticleId = null;
+            renderEditor();
+        }
+
+        // Edit article
+        function editArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            currentArticleId = id;
+            renderEditor(article);
+            renderArticlesList(); // Update active state
+        }
+
+        // Render editor
+        function renderEditor(article = null) {
+            const container = document.getElementById('editorContainer');
+            
+            container.innerHTML = `
+                <div class="editor-header">
+                    <h2>${article ? 'Edit Article' : 'Create New Article'}</h2>
+                    <div class="btn-group">
+                        <button class="btn" onclick="saveArticle()">Save Article</button>
+                        <button class="btn btn-secondary" onclick="togglePreview()">Preview</button>
+                        ${article ? '<button class="btn btn-danger" onclick="deleteArticle()">Delete</button>' : ''}
+                    </div>
+                </div>
+                <div class="editor-form">
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" value="${article?.title || ''}" oninput="scheduleAutoSave()" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorName">Author Name</label>
+                        <input type="text" id="authorName" value="${article?.authorName || ''}" oninput="scheduleAutoSave()" placeholder="e.g., Dan Boyd">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorBio">Author Bio</label>
+                        <textarea id="authorBio" rows="2" oninput="scheduleAutoSave()" placeholder="e.g., Specialist MSK Physiotherapist, Sonographer, Independent Prescriber, and Elite Triathlete">${article?.authorBio || ''}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="authorImageUrl">Author Profile Image</label>
+                        <input type="url" id="authorImageUrl" value="${article?.authorImageUrl || ''}" oninput="scheduleAutoSave()" placeholder="Author photo URL..." style="margin-bottom: 8px;">
+                        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+                            <input type="file" accept="image/*" id="authorImageFileInput" style="display: none;" onchange="handleAuthorImageUpload(this)">
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('authorImageFileInput').click()" style="margin: 0;">📤 Upload Author Photo</button>
+                            <span style="font-size: 12px; color: #666;">or paste URL above</span>
+                        </div>
+                        ${article?.authorImageUrl ? `<img src="${article.authorImageUrl}" id="authorImagePreview" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #e0e0e0;">` : '<img id="authorImagePreview" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #e0e0e0; display: none;">'}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blurb">Blurb</label>
+                        <textarea id="blurb" rows="3" oninput="scheduleAutoSave()">${article?.blurb || ''}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tags">Tags (comma-separated)</label>
+                        <input type="text" id="tags" value="${article?.tags?.join(', ') || ''}" oninput="scheduleAutoSave()" placeholder="recovery, education, beginner">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="published" ${article?.published ? 'checked' : ''} onchange="scheduleAutoSave()"> Published
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Content Blocks</label>
+                        <div class="content-blocks" id="contentBlocks">
+                            <div class="btn-group">
+                                <button class="btn btn-sm" onclick="addContentBlock('paragraph')">Paragraph</button>
+                                <button class="btn btn-sm" onclick="addContentBlock('heading')">Heading</button>
+                                <button class="btn btn-sm" onclick="addContentBlock('list')">List</button>
+                                <button class="btn btn-sm" onclick="addContentBlock('quote')">Quote</button>
+                                <button class="btn btn-sm" onclick="addContentBlock('image')">Image</button>
+                                <button class="btn btn-sm" onclick="addContentBlock('rich-text')">Rich Text</button>
+                            </div>
+                            <div id="blocksContainer">
+                                ${article?.content ? renderContentBlocks(article.content) : ''}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-hint">
+                        <strong>📤 Image Upload:</strong> You can now upload images directly! Click the "Upload Image" button in any image block. Images are automatically hosted on Cloudflare CDN for fast, global delivery. Supports JPG, PNG, GIF, WebP (max 10MB).
+                    </div>
+                    
+                    <div class="mobile-tips">
+                        <h4>📱 Mobile-Friendly Formatting Tips</h4>
+                        <ul>
+                            <li><strong>Bold</strong> and <em>italic</em> work great on mobile</li>
+                            <li><strong>Bullet points</strong> are perfect for mobile reading</li>
+                            <li><strong>Links</strong> are clickable and open in browser</li>
+                            <li><strong>Small/Large text</strong> helps with readability</li>
+                            <li><strong>Important text</strong> (red) draws attention</li>
+                            <li>Avoid complex fonts - mobile uses system fonts</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            if (!article?.content) {
+                addContentBlock('paragraph');
+            }
+        }
+
+        // Add content block
+        function addContentBlock(type) {
+            const container = document.getElementById('blocksContainer');
+            const blockDiv = document.createElement('div');
+            blockDiv.className = 'content-block';
+            
+            let html = `
+                <div class="block-header">
+                    <div class="block-type">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="block-controls">
+                        <button class="btn btn-sm btn-secondary" onclick="moveBlock(this, -1)">↑</button>
+                        <button class="btn btn-sm btn-secondary" onclick="moveBlock(this, 1)">↓</button>
+                        <button class="btn btn-sm btn-danger" onclick="removeBlock(this)">×</button>
+                    </div>
+                </div>
+            `;
+            
+            switch(type) {
+                case 'paragraph':
+                    html += `<textarea placeholder="Enter paragraph text..." rows="3" oninput="scheduleAutoSave()"></textarea>`;
+                    break;
+                case 'heading':
+                    html += `
+                        <input type="text" placeholder="Heading text..." oninput="scheduleAutoSave()" style="margin-bottom: 5px;">
+                        <select onchange="scheduleAutoSave()">
+                            <option value="1">Level 1</option>
+                            <option value="2" selected>Level 2</option>
+                            <option value="3">Level 3</option>
+                        </select>
+                    `;
+                    break;
+                case 'list':
+                    html += `
+                        <select onchange="scheduleAutoSave()" style="margin-bottom: 5px;">
+                            <option value="unordered">Unordered</option>
+                            <option value="ordered">Ordered</option>
+                        </select>
+                        <textarea placeholder="Enter list items, one per line..." oninput="scheduleAutoSave()"></textarea>
+                    `;
+                    break;
+                case 'quote':
+                    html += `
+                        <textarea placeholder="Quote text..." rows="3" oninput="scheduleAutoSave()" style="margin-bottom: 5px;"></textarea>
+                        <input type="text" placeholder="Author name..." oninput="scheduleAutoSave()">
+                    `;
+                    break;
+                case 'image':
+                    html += `
+                        <div style="margin-bottom: 10px;">
+                            <label style="font-size: 12px; color: #666; display: block; margin-bottom: 5px;">Image URL (or upload below)</label>
+                            <input type="url" placeholder="Image URL..." oninput="scheduleAutoSave()" class="image-url-input" style="margin-bottom: 8px;">
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <input type="file" accept="image/*" style="display: none;" class="image-file-input" onchange="handleImageUpload(this, this.parentElement.parentElement.querySelector('.image-url-input'))">
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="this.previousElementSibling.click()" style="margin: 0;">📤 Upload Image</button>
+                                <span style="font-size: 12px; color: #666;">or paste URL above</span>
+                            </div>
+                        </div>
+                        <input type="text" placeholder="Alt text (optional)..." oninput="scheduleAutoSave()">
+                    `;
+                    break;
+                case 'rich-text':
+                    html += `
+                        <div class="rich-text-editor">
+                            <div class="rich-text-toolbar">
+                                <button onclick="formatText(this, 'bold')">B</button>
+                                <button onclick="formatText(this, 'italic')">I</button>
+                                <button onclick="formatText(this, 'underline')">U</button>
+                                <button onclick="formatText(this, 'link')">Link</button>
+                                <button onclick="formatText(this, 'bullet-list')">• List</button>
+                                <select onchange="formatText(this, 'font-size')">
+                                    <option value="1">Small</option>
+                                    <option value="2">Normal</option>
+                                    <option value="3">Large</option>
+                                </select>
+                                <select onchange="formatText(this, 'font-family')">
+                                    <option value="Arial">Arial</option>
+                                    <option value="Times New Roman">Times New Roman</option>
+                                    <option value="Georgia">Georgia</option>
+                                </select>
+                                <select onchange="formatText(this, 'color')">
+                                    <option value="black">Black</option>
+                                    <option value="red">Red</option>
+                                    <option value="blue">Blue</option>
+                                    <option value="green">Green</option>
+                                </select>
+                            </div>
+                            <textarea class="rich-text-content" oninput="scheduleAutoSave()"></textarea>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            blockDiv.innerHTML = html;
+            container.appendChild(blockDiv);
+            scheduleAutoSave();
+        }
+
+        // Render content blocks
+        function renderContentBlocks(content) {
+            if (!content) return '';
+            
+            return content.map(block => {
+                let html = `
+                    <div class="content-block">
+                        <div class="block-header">
+                            <div class="block-type">${block.type.charAt(0).toUpperCase() + block.type.slice(1)}</div>
+                            <div class="block-controls">
+                                <button class="btn btn-sm btn-secondary" onclick="moveBlock(this, -1)">↑</button>
+                                <button class="btn btn-sm btn-secondary" onclick="moveBlock(this, 1)">↓</button>
+                                <button class="btn btn-sm btn-danger" onclick="removeBlock(this)">×</button>
+                            </div>
+                        </div>
+                `;
+                
+                switch(block.type) {
+                    case 'paragraph':
+                        html += `<textarea rows="3" oninput="scheduleAutoSave()">${block.text || ''}</textarea>`;
+                        break;
+                    case 'heading':
+                        html += `
+                            <input type="text" value="${block.text || ''}" oninput="scheduleAutoSave()" style="margin-bottom: 5px;">
+                            <select onchange="scheduleAutoSave()">
+                                <option value="1" ${block.level === 1 ? 'selected' : ''}>Level 1</option>
+                                <option value="2" ${block.level === 2 ? 'selected' : ''}>Level 2</option>
+                                <option value="3" ${block.level === 3 ? 'selected' : ''}>Level 3</option>
+                            </select>
+                        `;
+                        break;
+                    case 'list':
+                        html += `
+                            <select onchange="scheduleAutoSave()" style="margin-bottom: 5px;">
+                                <option value="unordered" ${block.style === 'unordered' ? 'selected' : ''}>Unordered</option>
+                                <option value="ordered" ${block.style === 'ordered' ? 'selected' : ''}>Ordered</option>
+                            </select>
+                            <textarea oninput="scheduleAutoSave()">${block.items?.map(item => item.text).join('\n') || ''}</textarea>
+                        `;
+                        break;
+                    case 'quote':
+                        html += `
+                            <textarea rows="3" oninput="scheduleAutoSave()" style="margin-bottom: 5px;">${block.text || ''}</textarea>
+                            <input type="text" value="${block.author || ''}" oninput="scheduleAutoSave()">
+                        `;
+                        break;
+                    case 'image':
+                        html += `
+                            <div style="margin-bottom: 10px;">
+                                <label style="font-size: 12px; color: #666; display: block; margin-bottom: 5px;">Image URL (or upload below)</label>
+                                <input type="url" value="${block.url || ''}" oninput="scheduleAutoSave()" class="image-url-input" style="margin-bottom: 8px;">
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <input type="file" accept="image/*" style="display: none;" class="image-file-input" onchange="handleImageUpload(this, this.parentElement.parentElement.querySelector('.image-url-input'))">
+                                    <button type="button" class="btn btn-sm btn-secondary" onclick="this.previousElementSibling.click()" style="margin: 0;">📤 Upload Image</button>
+                                    <span style="font-size: 12px; color: #666;">or paste URL above</span>
+                                </div>
+                                ${block.url ? `<img src="${block.url}" class="image-preview" style="max-width: 200px; margin-top: 10px; border-radius: 4px; display: block;">` : ''}
+                            </div>
+                            <input type="text" value="${block.altText || ''}" placeholder="Alt text (optional)..." oninput="scheduleAutoSave()">
+                        `;
+                        break;
+                    case 'rich-text':
+                        html += `
+                            <div class="rich-text-editor">
+                                                            <div class="rich-text-toolbar">
+                                <button onclick="formatText(this, 'bold')">B</button>
+                                <button onclick="formatText(this, 'italic')">I</button>
+                                <button onclick="formatText(this, 'underline')">U</button>
+                                <button onclick="formatText(this, 'link')">Link</button>
+                                <button onclick="formatText(this, 'bullet-list')">• List</button>
+                                <select onchange="formatText(this, 'font-size')">
+                                    <option value="1">Small</option>
+                                    <option value="2">Normal</option>
+                                    <option value="3">Large</option>
+                                </select>
+                                <select onchange="formatText(this, 'font-family')">
+                                    <option value="Arial">Arial</option>
+                                    <option value="Times New Roman">Times New Roman</option>
+                                    <option value="Georgia">Georgia</option>
+                                </select>
+                                <select onchange="formatText(this, 'color')">
+                                    <option value="black">Black</option>
+                                    <option value="red">Red</option>
+                                    <option value="blue">Blue</option>
+                                    <option value="green">Green</option>
+                                </select>
+                            </div>
+                                <textarea class="rich-text-content" oninput="scheduleAutoSave()">${block.text || ''}</textarea>
+                            </div>
+                        `;
+                        break;
+                }
+                
+                html += '</div>';
+                return html;
+            }).join('');
+        }
+
+        // Move block up or down
+        function moveBlock(button, direction) {
+            const block = button.closest('.content-block');
+            const container = block.parentElement;
+            const blocks = Array.from(container.children);
+            const currentIndex = blocks.indexOf(block);
+            const newIndex = currentIndex + direction;
+            
+            if (newIndex >= 0 && newIndex < blocks.length) {
+                container.insertBefore(block, blocks[newIndex]);
+                scheduleAutoSave();
+            }
+        }
+
+        // Remove block
+        function removeBlock(button) {
+            const block = button.closest('.content-block');
+            const container = block.parentElement;
+            
+            if (container.children.length > 1) {
+                block.remove();
+                scheduleAutoSave();
+            } else {
+                alert('Article must have at least one content block');
+            }
+        }
+
+        // Schedule auto-save
+        function scheduleAutoSave() {
+            if (autoSaveTimer) {
+                clearTimeout(autoSaveTimer);
+            }
+            
+            autoSaveTimer = setTimeout(() => {
+                autoSave();
+            }, 2000); // Auto-save after 2 seconds of inactivity
+        }
+
+        // Auto-save function
+        function autoSave() {
+            if (!currentArticleId) return; // Only auto-save existing articles
+            
+            const article = getArticleFromForm();
+            if (article) {
+                const index = articles.findIndex(a => a.id === currentArticleId);
+                if (index !== -1) {
+                    articles[index] = article;
+                    showAutoSaveIndicator();
+                }
+            }
+        }
+
+        // Show auto-save indicator
+        function showAutoSaveIndicator() {
+            const indicator = document.getElementById('autoSaveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Get article data from form
+        function getArticleFromForm() {
+            const title = document.getElementById('title')?.value;
+            if (!title || !title.trim()) return null;
+
+            const content = getContentBlocks();
+            if (!content || content.length === 0) return null;
+
+                            const articleData = {
+                    id: currentArticleId || Date.now().toString(),
+                    title: title.trim(),
+                    authorName: document.getElementById('authorName')?.value?.trim() || '',
+                    authorBio: document.getElementById('authorBio')?.value?.trim() || '',
+                    authorImageUrl: document.getElementById('authorImageUrl')?.value?.trim() || '',
+                    blurb: document.getElementById('blurb')?.value?.trim() || '',
+                    tags: document.getElementById('tags')?.value?.split(',').map(tag => tag.trim()).filter(tag => tag) || [],
+                    published: document.getElementById('published')?.checked || false,
+                    createdAt: currentArticleId ? articles.find(a => a.id === currentArticleId)?.createdAt : new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    content: content
+                };
+                
+                // Remove authorImageUrl if empty
+                if (!articleData.authorImageUrl) {
+                    delete articleData.authorImageUrl;
+                }
+                
+                return articleData;
+        }
+
+        // Get content blocks from form
+        function getContentBlocks() {
+            const blocks = [];
+            const blockElements = document.querySelectorAll('#blocksContainer .content-block');
+            
+            blockElements.forEach(block => {
+                const type = block.querySelector('.block-type').textContent.toLowerCase();
+                const inputs = block.querySelectorAll('input, textarea, select');
+                
+                switch(type) {
+                    case 'paragraph':
+                        if (inputs[0].value.trim()) {
+                            blocks.push({
+                                type: 'paragraph',
+                                text: inputs[0].value.trim()
+                            });
+                        }
+                        break;
+                    case 'heading':
+                        if (inputs[0].value.trim()) {
+                            blocks.push({
+                                type: 'heading',
+                                text: inputs[0].value.trim(),
+                                level: parseInt(inputs[1].value)
+                            });
+                        }
+                        break;
+                    case 'list':
+                        const items = inputs[1].value.split('\n').map(text => ({ text: text.trim() })).filter(item => item.text);
+                        if (items.length > 0) {
+                            blocks.push({
+                                type: 'list',
+                                items: items,
+                                style: inputs[0].value
+                            });
+                        }
+                        break;
+                    case 'quote':
+                        if (inputs[0].value.trim()) {
+                            blocks.push({
+                                type: 'quote',
+                                text: inputs[0].value.trim(),
+                                author: inputs[1].value.trim() || undefined
+                            });
+                        }
+                        break;
+                    case 'image':
+                        if (inputs[0].value.trim()) {
+                            blocks.push({
+                                type: 'image',
+                                url: inputs[0].value.trim(),
+                                altText: inputs[1].value.trim() || undefined
+                            });
+                        }
+                        break;
+                    case 'rich-text':
+                        const richTextContent = block.querySelector('.rich-text-content').value;
+                        if (richTextContent.trim()) {
+                            blocks.push({
+                                type: 'rich-text',
+                                text: richTextContent
+                            });
+                        }
+                        break;
+                }
+            });
+            
+            return blocks;
+        }
+
+        // Save article
+        function saveArticle() {
+            const article = getArticleFromForm();
+            if (!article) {
+                alert('Please enter a title and add some content');
+                return;
+            }
+
+            if (currentArticleId) {
+                const index = articles.findIndex(a => a.id === currentArticleId);
+                articles[index] = article;
+            } else {
+                articles.push(article);
+                currentArticleId = article.id;
+            }
+
+            renderArticlesList();
+            showAutoSaveIndicator();
+            
+            // Download the updated JSON file
+            downloadArticlesFile();
+        }
+
+        // Delete article
+        function deleteArticle() {
+            if (!currentArticleId) return;
+            
+            if (confirm('Are you sure you want to delete this article?')) {
+                articles = articles.filter(a => a.id !== currentArticleId);
+                renderArticlesList();
+                currentArticleId = null;
+                renderEditor();
+                downloadArticlesFile();
+            }
+        }
+
+        // Toggle preview
+        function togglePreview() {
+            const panel = document.getElementById('previewPanel');
+            isPreviewVisible = !isPreviewVisible;
+            
+            if (isPreviewVisible) {
+                panel.classList.add('show');
+                renderPreview();
+            } else {
+                panel.classList.remove('show');
+            }
+        }
+
+        // Close preview
+        function closePreview() {
+            const panel = document.getElementById('previewPanel');
+            isPreviewVisible = false;
+            panel.classList.remove('show');
+        }
+
+        // Render preview
+        function renderPreview() {
+            const article = getArticleFromForm();
+            if (!article) {
+                document.getElementById('previewContent').innerHTML = '<p>No content to preview</p>';
+                return;
+            }
+
+            let previewHtml = `
+                <h1>${article.title}</h1>
+                ${article.authorName ? `<p><em>Reviewed by</em> <strong>${article.authorName}</strong>${article.authorBio ? `, ${article.authorBio}` : ''}</p>` : ''}
+                ${article.blurb ? `<p><strong>${article.blurb}</strong></p>` : ''}
+            `;
+
+            article.content.forEach(block => {
+                switch(block.type) {
+                    case 'paragraph':
+                        previewHtml += `<p>${block.text}</p>`;
+                        break;
+                    case 'heading':
+                        previewHtml += `<h${block.level}>${block.text}</h${block.level}>`;
+                        break;
+                    case 'list':
+                        const tag = block.style === 'ordered' ? 'ol' : 'ul';
+                        previewHtml += `<${tag}><li>${block.items.map(item => item.text).join('</li><li>')}</li></${tag}>`;
+                        break;
+                    case 'quote':
+                        previewHtml += `<blockquote><p>${block.text}</p>${block.author ? `<cite>- ${block.author}</cite>` : ''}</blockquote>`;
+                        break;
+                    case 'image':
+                        previewHtml += `<img src="${block.url}" alt="${block.altText || ''}" style="max-width: 100%; height: auto;">`;
+                        break;
+                    case 'rich-text':
+                        previewHtml += `<div class="rich-text-content">${renderRichText(block.text)}</div>`;
+                        break;
+                }
+            });
+
+            document.getElementById('previewContent').innerHTML = previewHtml;
+        }
+
+        // Download articles file
+        function downloadArticlesFile() {
+            const data = { articles: articles };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'articles.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            // Show instructions
+            setTimeout(() => {
+                alert(`✅ Articles saved! 
+
+📁 Next steps:
+1. Move the downloaded 'articles.json' file to: 
+   /Users/Alienor/healingmobileapp/rork-healing-journey-tracker/data/articles.json
+
+2. Restart your React Native app:
+   npm run dev
+
+3. Your articles will now appear in the app!`);
+            }, 500);
+        }
+
+        // Rich text formatting
+        function formatText(button, command) {
+            const richTextEditor = button.closest('.rich-text-editor');
+            const textarea = richTextEditor.querySelector('.rich-text-content');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            if (start === end) {
+                alert('Please select some text to format');
+                return;
+            }
+
+            let formattedText = selectedText;
+            
+            if (command === 'bold') {
+                formattedText = `**${selectedText}**`;
+            } else if (command === 'italic') {
+                formattedText = `*${selectedText}*`;
+            } else if (command === 'underline') {
+                formattedText = `__${selectedText}__`;
+            } else if (command === 'link') {
+                showLinkDialog(richTextEditor, selectedText, start, end);
+                return;
+            } else if (command === 'bullet-list') {
+                // Convert selected text into bullet points
+                const lines = selectedText.split('\n').filter(line => line.trim());
+                formattedText = lines.map(line => `• ${line.trim()}`).join('\n');
+            } else if (command === 'font-size') {
+                const size = button.value;
+                if (size === '1') {
+                    formattedText = `[small]${selectedText}[/small]`;
+                } else if (size === '3') {
+                    formattedText = `[large]${selectedText}[/large]`;
+                } else {
+                    formattedText = selectedText; // Normal size
+                }
+            } else if (command === 'font-family') {
+                // For mobile, we'll use a simpler approach - just bold for emphasis
+                formattedText = `**${selectedText}**`;
+            } else if (command === 'color') {
+                const color = button.value;
+                if (color === 'red') {
+                    formattedText = `[important]${selectedText}[/important]`;
+                } else if (color === 'blue') {
+                    formattedText = `[link-style]${selectedText}[/link-style]`;
+                } else {
+                    formattedText = selectedText; // Default color
+                }
+            }
+
+            // Replace the selected text with formatted text
+            const newValue = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+            textarea.value = newValue;
+            
+            // Restore cursor position
+            textarea.setSelectionRange(start + formattedText.length, start + formattedText.length);
+            textarea.focus();
+            
+            scheduleAutoSave();
+        }
+
+        function showLinkDialog(richTextEditor, selectedText, start, end) {
+            const textarea = richTextEditor.querySelector('.rich-text-content');
+            
+            // Create link dialog
+            const linkDialog = document.createElement('div');
+            linkDialog.className = 'link-dialog';
+            linkDialog.innerHTML = `
+                <h4>Insert Link</h4>
+                <input type="url" id="linkUrl" placeholder="URL" required>
+                <input type="text" id="linkText" placeholder="Link text (optional)" value="${selectedText}">
+                <div class="link-dialog-buttons">
+                    <button onclick="insertLink('${start}', '${end}')">OK</button>
+                    <button onclick="closeLinkDialog()">Cancel</button>
+                </div>
+            `;
+            
+            // Show overlay
+            const overlay = document.getElementById('linkDialogOverlay');
+            overlay.classList.remove('hidden');
+            
+            document.body.appendChild(linkDialog);
+            linkDialog.querySelector('#linkUrl').focus();
+            
+            // Store reference to textarea for later use
+            linkDialog.dataset.textarea = textarea;
+        }
+
+        function insertLink(start, end) {
+            const linkDialog = document.querySelector('.link-dialog');
+            const textarea = linkDialog.dataset.textarea;
+            const url = document.getElementById('linkUrl').value;
+            const text = document.getElementById('linkText').value || url;
+            
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            const selectedText = textarea.value.substring(parseInt(start), parseInt(end));
+            const linkText = `[${text}](${url})`;
+            
+            // Replace the selected text with link
+            const newValue = textarea.value.substring(0, parseInt(start)) + linkText + textarea.value.substring(parseInt(end));
+            textarea.value = newValue;
+            
+            closeLinkDialog();
+            scheduleAutoSave();
+        }
+
+        function insertLink(event) {
+            const richTextContent = document.querySelector('.rich-text-content');
+            const selection = window.getSelection();
+            const range = selection.getRangeAt(0);
+            const url = document.querySelector('.link-dialog input[type="url"]').value;
+            const text = document.querySelector('.link-dialog input[type="text"]').value || url;
+
+            const newNode = document.createElement('a');
+            newNode.href = url;
+            newNode.textContent = text;
+            newNode.target = '_blank'; // Open links in a new tab
+
+            range.surroundContents(newNode);
+            selection.selectAllChildren(newNode);
+            selection.collapseToEnd();
+
+            closeLinkDialog();
+        }
+
+        function closeLinkDialog() {
+            const linkDialog = document.querySelector('.link-dialog');
+            if (linkDialog) {
+                document.body.removeChild(linkDialog);
+            }
+            const overlay = document.getElementById('linkDialogOverlay');
+            overlay.classList.add('hidden');
+        }
+
+        // Simple markdown to HTML converter for preview
+        function renderRichText(text) {
+            if (!text) return '';
+            
+            // Convert markdown-style formatting to HTML
+            let html = text
+                // Bold: **text** -> <strong>text</strong>
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Italic: *text* -> <em>text</em>
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                // Underline: __text__ -> <u>text</u>
+                .replace(/__(.*?)__/g, '<u>$1</u>')
+                // Links: [text](url) -> <a href="url">text</a>
+                .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+                // Mobile-friendly tags
+                .replace(/\[small\](.*?)\[\/small\]/g, '<span style="font-size: 0.9em">$1</span>')
+                .replace(/\[large\](.*?)\[\/large\]/g, '<span style="font-size: 1.2em">$1</span>')
+                .replace(/\[important\](.*?)\[\/important\]/g, '<span style="color: #dc3545; font-weight: bold">$1</span>')
+                .replace(/\[link-style\](.*?)\[\/link-style\]/g, '<span style="color: #007bff; text-decoration: underline">$1</span>')
+                // Bullet points: • text -> <li>text</li>
+                .replace(/^•\s*(.+)$/gm, '<li>$1</li>')
+                // Wrap consecutive <li> elements in <ul>
+                .replace(/(<li>.*<\/li>)/gs, '<ul>$1</ul>')
+                // Line breaks (but not for list items)
+                .replace(/\n/g, '<br>');
+            
+            return html;
+        }
+
+        // Load articles on page load
+        loadArticles();
+    </script>
+</body>
+</html>
